@@ -52,21 +52,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-islami text-ink relative" style={{ fontFamily: "var(--font-body)" }}>
-      {/* ---------- latar ambient ---------- */}
+      {/* ---------- latar ambient: gumpalan clay ---------- */}
       <div aria-hidden className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-36 -left-36 w-[520px] h-[520px] rounded-full anim-lambat" style={{ background: "radial-gradient(circle, rgba(47,140,102,0.22), transparent 65%)" }} />
-        <div className="absolute top-1/4 -right-44 w-[600px] h-[600px] rounded-full anim-lambat" style={{ background: "radial-gradient(circle, rgba(226,169,59,0.20), transparent 65%)", animationDelay: "-4s" }} />
-        <div className="absolute -bottom-44 left-1/4 w-[460px] h-[460px] rounded-full anim-lambat" style={{ background: "radial-gradient(circle, rgba(95,168,163,0.18), transparent 65%)", animationDelay: "-8s" }} />
+        <div className="absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full" style={{ background: "radial-gradient(circle, rgba(47,140,102,0.14), transparent 65%)" }} />
+        <div className="absolute top-1/3 -right-48 w-[640px] h-[640px] rounded-full" style={{ background: "radial-gradient(circle, rgba(226,169,59,0.13), transparent 65%)" }} />
 
-        <svg className="absolute top-24 right-[10%] hidden xl:block anim-melayang w-16 h-16" viewBox="0 0 64 64">
+        {/* gumpalan besar */}
+        <div className="absolute top-[10%] right-[2%] w-72 h-72 anim-lambat" style={{ borderRadius: "58% 42% 55% 45% / 50% 55% 45% 50%", background: "#e2eeda", boxShadow: "0 40px 70px -24px rgba(29,58,46,0.30), inset 0 -26px 38px rgba(31,107,79,0.16), inset 0 26px 38px rgba(255,255,255,0.9)" }} />
+        <div className="absolute bottom-[6%] left-[1.5%] w-60 h-60 anim-lambat" style={{ animationDelay: "-5s", borderRadius: "45% 55% 48% 52% / 55% 45% 52% 48%", background: "#f6e7c3", boxShadow: "0 40px 70px -24px rgba(140,96,12,0.28), inset 0 -24px 36px rgba(185,132,29,0.18), inset 0 24px 36px rgba(255,255,255,0.85)" }} />
+        <div className="absolute top-[56%] right-[9%] w-44 h-44 anim-lambat hidden md:block" style={{ animationDelay: "-9s", borderRadius: "52% 48% 42% 58% / 48% 55% 45% 52%", background: "#f3ddd3", boxShadow: "0 34px 58px -22px rgba(200,85,66,0.25), inset 0 -20px 30px rgba(224,106,85,0.18), inset 0 20px 30px rgba(255,255,255,0.85)" }} />
+        <div className="absolute top-[38%] left-[30%] w-28 h-28 anim-lambat hidden xl:block" style={{ animationDelay: "-3s", borderRadius: "50% 50% 44% 56% / 56% 46% 54% 44%", background: "#dbece7", boxShadow: "0 26px 44px -18px rgba(70,130,125,0.28), inset 0 -14px 22px rgba(95,168,163,0.22), inset 0 14px 22px rgba(255,255,255,0.9)" }} />
+
+        {/* kerikil clay */}
+        <div className="absolute top-[26%] left-[22%] w-9 h-9 rounded-full anim-melayang hidden xl:block" style={{ background: "#2f8c66", boxShadow: "0 12px 20px -7px rgba(23,85,64,0.42), inset 0 -6px 9px rgba(9,40,28,0.32), inset 0 6px 9px rgba(255,255,255,0.35)" }} />
+        <div className="absolute top-[72%] left-[46%] w-6 h-6 rounded-full anim-melayang hidden xl:block" style={{ animationDelay: "-2s", background: "#e2a93b", boxShadow: "0 12px 20px -7px rgba(140,96,12,0.42), inset 0 -5px 8px rgba(120,80,10,0.36), inset 0 5px 8px rgba(255,244,214,0.6)" }} />
+        <div className="absolute top-[16%] left-[56%] w-5 h-5 rounded-full anim-melayang hidden xl:block" style={{ animationDelay: "-4s", background: "#e06a55", boxShadow: "0 12px 20px -7px rgba(146,52,38,0.42), inset 0 -5px 8px rgba(120,40,28,0.36), inset 0 5px 8px rgba(255,233,226,0.6)" }} />
+
+        {/* bulan & bintang clay */}
+        <svg className="absolute top-24 right-[12%] hidden xl:block anim-melayang w-16 h-16" style={{ filter: "drop-shadow(0 12px 18px rgba(140,96,12,0.35))" }} viewBox="0 0 64 64">
           <circle cx="32" cy="32" r="28" fill="#E2A93B" />
           <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
           <path d="M40 14a20 20 0 1 0 10 34A22 22 0 0 1 40 14z" fill="#E9F0E0" />
         </svg>
-        <svg className="absolute bottom-32 left-[6%] hidden xl:block anim-bintang w-10 h-10" viewBox="0 0 24 24" fill="#2f8c66">
+        <svg className="absolute bottom-32 left-[8%] hidden xl:block anim-bintang w-10 h-10" style={{ filter: "drop-shadow(0 8px 12px rgba(23,85,64,0.3))" }} viewBox="0 0 24 24" fill="#2f8c66">
           <path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z" />
         </svg>
-        <svg className="absolute top-1/2 right-[4%] hidden xl:block anim-melayang w-7 h-7" style={{ animationDelay: "-2.5s" }} viewBox="0 0 24 24" fill="#e06a55">
+        <svg className="absolute top-1/2 right-[4%] hidden xl:block anim-melayang w-7 h-7" style={{ animationDelay: "-2.5s", filter: "drop-shadow(0 8px 12px rgba(146,52,38,0.3))" }} viewBox="0 0 24 24" fill="#e06a55">
           <path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z" />
         </svg>
       </div>
@@ -83,15 +94,15 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="mt-6 clay-groove rounded-[26px] p-2 grid gap-1.5">
+        <nav className="mt-6 clay-groove rounded-[28px] p-2.5 grid gap-2.5">
           {NAV.map((n) => {
               const aktifIni = tampilan === n.id;
               return (
                 <button
                   key={n.id}
                   onClick={() => setTampilan(n.id)}
-                  className={`clay-btn relative flex items-center gap-3 rounded-[19px] px-3.5 py-2.5 text-sm font-bold transition-all duration-300 ${
-                    aktifIni ? "clay-deep text-sand" : "text-inksoft hover:text-pine clay-press"
+                  className={`clay-btn relative flex items-center gap-3 rounded-[21px] px-4 py-3 text-sm font-bold transition-all duration-300 ${
+                    aktifIni ? "clay-deep text-sand scale-[1.03]" : "clay-pill text-inksoft hover:text-pine clay-press"
                   }`}
                 >
                   <n.Ikon className="w-5 h-5" />
@@ -148,13 +159,13 @@ export default function App() {
       {/* ---------- konten ---------- */}
       <div className="relative z-10 lg:pl-[288px]">
         <header className="sticky top-4 z-30 mx-4 lg:mx-6 mt-4">
-          <div className="clay grain rounded-[28px] px-5 md:px-6 py-3.5 flex items-center justify-between gap-4">
+          <div className="clay grain rounded-[34px] px-5 md:px-7 py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <span className="lg:hidden hover-gelitik inline-flex cursor-pointer">
                 <Logo className="w-10 h-10" />
               </span>
               <div className="min-w-0">
-                <h1 className="font-display font-semibold text-xl md:text-2xl text-ink leading-tight truncate">{aktif.label === "Beranda" ? "Ahlan wa sahlan!" : aktif.label}</h1>
+                <h1 className="font-display font-bold text-xl md:text-2xl text-ink leading-tight truncate">{aktif.label === "Beranda" ? "Ahlan wa sahlan!" : aktif.label}</h1>
                 <p className="text-[11px] font-bold text-inksoft truncate">MadrasahKu · {aktif.sub}</p>
               </div>
             </div>
@@ -228,8 +239,8 @@ export default function App() {
               key={n.id}
               onClick={() => setTampilan(n.id)}
               aria-label={n.label}
-              className={`clay-btn relative flex flex-col items-center gap-1 rounded-[18px] px-3 py-2 transition-all ${
-                aktifIni ? "clay-deep text-sand" : "text-inksoft clay-press"
+              className={`clay-btn relative flex flex-col items-center gap-1 rounded-[20px] px-3 py-2.5 transition-all ${
+                aktifIni ? "clay-deep text-sand scale-105 -translate-y-0.5" : "clay-pill text-inksoft clay-press"
               }`}
             >
               <n.Ikon className="w-5 h-5" />

@@ -42,7 +42,7 @@ export function Reveal({
 export function Cincin({
   persen,
   ukuran = 120,
-  stroke = 11,
+  stroke = 13,
   warna = "#2f8c66",
   latar = "rgba(31,107,79,0.14)",
   children,
@@ -165,12 +165,12 @@ export function JudulSeksi({
     <div className="flex items-end justify-between gap-3 mb-4">
       <div className="flex items-center gap-3">
         {ikon && (
-          <span className="bubble hover-gelitik w-10 h-10 flex items-center justify-center bg-mint text-pine shrink-0">
+          <span className="bubble hover-gelitik w-11 h-11 flex items-center justify-center bg-mint text-pine shrink-0 [&>svg]:w-5.5 [&>svg]:h-5.5">
             {ikon}
           </span>
         )}
         <div>
-          <h2 className="font-display font-semibold text-lg leading-tight text-ink">{judul}</h2>
+          <h2 className="font-display font-bold text-xl leading-tight text-ink">{judul}</h2>
           {sub && <p className="text-xs text-inksoft font-medium mt-0.5">{sub}</p>}
         </div>
       </div>
@@ -183,9 +183,10 @@ export function JudulSeksi({
 export function Keping({ className = "", children }: { className?: string; children: React.ReactNode }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wide ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-extrabold tracking-wide ${className}`}
       style={{
-        boxShadow: "inset 0 -3px 5px rgba(29,58,46,0.10), inset 0 3px 5px rgba(255,255,255,0.65), 0 3px 6px -2px rgba(29,58,46,0.18)",
+        boxShadow:
+          "0 7px 12px -4px rgba(29,58,46,0.22), 0 2px 4px -1px rgba(29,58,46,0.12), inset 0 -5px 8px rgba(29,58,46,0.12), inset 0 5px 8px rgba(255,255,255,0.8)",
       }}
     >
       {children}

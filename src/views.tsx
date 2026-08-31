@@ -58,7 +58,7 @@ function ChipMapel({ mapel }: { mapel: string }) {
   );
 }
 
-function Bar({ persen, warna = "#2f8c66", tinggi = "h-3" }: { persen: number; warna?: string; tinggi?: string }) {
+function Bar({ persen, warna = "#2f8c66", tinggi = "h-3.5" }: { persen: number; warna?: string; tinggi?: string }) {
   const [w, setW] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setW(persen), 250);
@@ -144,7 +144,7 @@ export function TampilanBeranda({
     <div className="grid grid-cols-12 gap-5 lg:gap-6">
       {/* sapaan */}
       <Reveal className="col-span-12 xl:col-span-8">
-        <div className="clay-deep pattern-terang grain rounded-[36px] p-7 md:p-9 relative overflow-hidden h-full">
+        <div className="clay-deep pattern-terang grain rounded-[44px] p-8 md:p-11 relative overflow-hidden h-full hover:anim-jeli">
           <svg className="absolute -right-8 -top-10 w-52 h-52 opacity-25 anim-lambat" viewBox="0 0 100 100" fill="none" stroke="#F8ECD0" strokeWidth="2">
             <path d="M65 18a34 34 0 1 0 17 58A38 38 0 0 1 65 18Z" />
             <path d="m78 14 2.5 6.5L87 23l-6.5 2.5L78 32l-2.5-6.5L69 23l6.5-2.5L78 14Z" fill="#F8ECD0" stroke="none" />
@@ -157,7 +157,7 @@ export function TampilanBeranda({
             بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
           </p>
           <p className="mt-4 text-mint text-sm font-semibold tracking-wide">Assalamu'alaikum wr. wb. —</p>
-          <h1 className="font-display font-semibold text-paper text-3xl md:text-[42px] leading-[1.08] mt-1">
+          <h1 className="font-display font-bold teks-emboss text-paper text-3xl md:text-[44px] leading-[1.08] mt-1">
             Semangat mengaji & belajar,{" "}
             <span className="text-gold whitespace-nowrap">{siswa.panggilan}!</span>
           </h1>
@@ -195,10 +195,10 @@ export function TampilanBeranda({
             </div>
           </div>
 
-          <div className="mt-5 rounded-[24px] clay-deep pattern-terang grain p-5 text-center">
-            <p className="text-mint text-[11px] font-bold tracking-[0.14em] uppercase">Menuju {berikutnya.nama}</p>
-            <p className="font-display font-semibold text-paper text-4xl font-angka mt-1.5">{sisa}</p>
-            <p className="text-sand text-xs font-bold mt-1">
+          <div className="mt-5 rounded-[28px] clay-deep pattern-terang grain p-6 text-center">
+            <p className="text-mint text-[11px] font-bold tracking-[0.16em] uppercase">Menuju {berikutnya.nama}</p>
+            <p className="font-display font-bold teks-emboss text-paper text-[44px] leading-tight font-angka mt-2">{sisa}</p>
+            <p className="text-sand text-xs font-bold mt-1.5">
               adzan pukul {berikutnya.jam} WIB
             </p>
           </div>
@@ -239,14 +239,14 @@ export function TampilanBeranda({
             <button
               key={s.label}
               onClick={s.aksi}
-              className="clay clay-btn rounded-[26px] p-5 text-left group hover:-rotate-1 hover:-translate-y-1"
+              className="clay grain clay-btn rounded-[32px] p-6 text-left group hover:-rotate-1 hover:-translate-y-1.5"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="flex items-center justify-between">
-                <span className={`bubble w-11 h-11 flex items-center justify-center ${s.bg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>{s.ikon}</span>
+                <span className={`bubble w-[54px] h-[54px] flex items-center justify-center [&>svg]:w-6 [&>svg]:h-6 ${s.bg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>{s.ikon}</span>
                 <IkonPanah className="w-4 h-4 text-inksoft/40 group-hover:text-pine group-hover:translate-x-1 transition-all" />
               </div>
-              <p className="font-display font-semibold text-3xl text-ink mt-3.5">{s.angka}</p>
+              <p className="font-display font-bold teks-emboss-terang text-[34px] text-ink mt-4">{s.angka}</p>
               <p className="text-xs font-bold text-inksoft mt-0.5">{s.label}</p>
             </button>
           ))}
@@ -481,8 +481,8 @@ export function TampilanJadwal({ jam }: { jam: Date }) {
               <button
                 key={h.hari}
                 onClick={() => setPilih(i)}
-                className={`clay-btn rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
-                  i === pilih ? "clay-deep text-sand scale-[1.04]" : "clay text-inksoft hover:text-pine clay-press"
+                className={`clay-btn rounded-full px-6 py-3 text-sm font-bold transition-all ${
+                  i === pilih ? "clay-deep text-sand scale-[1.05]" : "clay-pill text-inksoft hover:text-pine clay-press"
                 }`}
               >
                 {h.hari}
@@ -498,10 +498,10 @@ export function TampilanJadwal({ jam }: { jam: Date }) {
           const st = hariIni ? statusSesi(s.jam, jam) : "nanti";
           return (
             <Reveal key={`${pilih}-${i}`} delay={i * 55} className="anim-muncul">
-              <div className={`clay rounded-[28px] p-5 h-full relative overflow-hidden transition-all ${st === "berlangsung" ? "outline outline-2 outline-gold/60" : ""} ${st === "selesai" ? "opacity-60" : ""}`}>
-                <div className="absolute top-0 left-5 right-5 h-1.5 rounded-b-full" style={{ background: "#e2a93b", opacity: 0.85 }} />
+              <div className={`clay grain rounded-[32px] p-6 h-full relative overflow-hidden transition-all hover:-translate-y-1 ${st === "berlangsung" ? "outline outline-2 outline-gold/60" : ""} ${st === "selesai" ? "opacity-60" : ""}`}>
+                <div className="absolute top-0 left-6 right-6 h-2 rounded-b-full" style={{ background: "#e2a93b", opacity: 0.85 }} />
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-display font-semibold text-2xl text-pine font-angka">{s.jam}</p>
+                  <p className="font-display font-bold text-[26px] text-pine font-angka">{s.jam}</p>
                   {st === "berlangsung" ? (
                     <Keping className="bg-sand text-golddeep"><span className="w-1.5 h-1.5 rounded-full bg-gold anim-denyut" /> Berlangsung</Keping>
                   ) : st === "selesai" ? (
@@ -588,7 +588,7 @@ export function TampilanTugas({ tugas, toggleTugas }: { tugas: Tugas[]; toggleTu
               <button
                 key={k}
                 onClick={() => setFilter(k)}
-                className={`clay-btn rounded-full px-4 py-2 text-xs font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft clay-press"}`}
+                className={`clay-btn rounded-full px-4.5 py-2.5 text-xs font-extrabold ${filter === k ? "clay-deep text-sand" : "clay-pill text-inksoft clay-press"}`}
               >
                 {label}
               </button>
@@ -661,9 +661,9 @@ export function TampilanNilai() {
                     {n.tren >= 0 ? "▲" : "▼"} {Math.abs(n.tren)} dari PTS
                   </Keping>
                 </div>
-                <div className="text-right">
-                  <p className="font-display font-semibold text-2xl text-ink font-angka leading-none">{n.nilai}</p>
-                  <p className="text-[10px] font-bold text-inksoft mt-1">PTS {n.pts}</p>
+                <div className="text-right clay-tint rounded-[20px] px-4.5 py-2.5">
+                  <p className="font-display font-bold teks-emboss-terang text-[26px] text-ink font-angka leading-none">{n.nilai}</p>
+                  <p className="text-[10px] font-extrabold text-inksoft mt-1">PTS {n.pts}</p>
                 </div>
               </div>
               <div className="mt-3.5">
@@ -730,7 +730,7 @@ export function TampilanHafalan() {
           </div>
         </Reveal>
         <Reveal delay={160}>
-          <div className="clay-deep pattern-terang rounded-[32px] p-6">
+          <div className="clay-deep pattern-terang grain rounded-[32px] p-6">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sand/80">Setoran terakhir</p>
             <p className="font-display font-semibold text-xl text-paper mt-1.5">QS Al-Qadr 1–5</p>
             <div className="flex items-center gap-2 mt-2.5">
@@ -760,7 +760,7 @@ export function TampilanHafalan() {
                   <button
                     key={k}
                     onClick={() => setFilter(k)}
-                    className={`clay-btn rounded-full px-3.5 py-1.5 text-[11px] font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft clay-press"}`}
+                    className={`clay-btn rounded-full px-4 py-2 text-[11px] font-extrabold ${filter === k ? "clay-deep text-sand" : "clay-pill text-inksoft clay-press"}`}
                   >
                     {l}
                   </button>
@@ -771,9 +771,9 @@ export function TampilanHafalan() {
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3" key={filter}>
             {tampil.map((s, i) => (
               <li key={s.nama} className="anim-muncul" style={{ animationDelay: `${i * 25}ms` }}>
-                <div className={`rounded-[22px] p-4 h-full transition-all duration-300 hover:-translate-y-1 ${s.status === "selesai" ? "clay-tint" : "clay"} ${s.status === "belum" ? "opacity-80" : ""}`}>
+                <div className={`rounded-[26px] p-4.5 h-full transition-all duration-300 hover:-translate-y-1.5 hover:rotate-1 ${s.status === "selesai" ? "clay-tint" : "clay"} ${s.status === "belum" ? "opacity-80" : ""}`}>
                   <div className="flex items-center justify-between">
-                    <span className={`bubble w-8 h-8 flex items-center justify-center text-[11px] font-display font-semibold ${s.status === "selesai" ? "bg-fern text-paper" : s.status === "proses" ? "bg-gold text-ink" : "bg-mint text-inksoft"}`}>
+                    <span className={`bubble w-9 h-9 flex items-center justify-center text-xs font-display font-bold ${s.status === "selesai" ? "bg-fern text-paper" : s.status === "proses" ? "bg-gold text-ink" : "bg-mint text-inksoft"}`}>
                       {surahJuz30.indexOf(s) + 1}
                     </span>
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide ${gayaStatus[s.status].cls}`}>
