@@ -96,7 +96,7 @@ function KotakCentang({ aktif, onClick }: { aktif: boolean; onClick: () => void 
           : "inset 0 -4px 7px rgba(31,107,79,0.18), inset 0 4px 7px rgba(255,255,255,0.8), 0 4px 8px -3px rgba(29,58,46,0.2)",
       }}
     >
-      <span className={aktif ? "anim-muncul" : ""}>
+      <span className={aktif ? "anim-pop" : ""}>
         <IkonCentang className="w-4 h-4" sw={3} />
       </span>
     </button>
@@ -144,7 +144,7 @@ export function TampilanBeranda({
     <div className="grid grid-cols-12 gap-5 lg:gap-6">
       {/* sapaan */}
       <Reveal className="col-span-12 xl:col-span-8">
-        <div className="clay-deep pattern-terang rounded-[36px] p-7 md:p-9 relative overflow-hidden h-full">
+        <div className="clay-deep pattern-terang grain rounded-[36px] p-7 md:p-9 relative overflow-hidden h-full">
           <svg className="absolute -right-8 -top-10 w-52 h-52 opacity-25 anim-lambat" viewBox="0 0 100 100" fill="none" stroke="#F8ECD0" strokeWidth="2">
             <path d="M65 18a34 34 0 1 0 17 58A38 38 0 0 1 65 18Z" />
             <path d="m78 14 2.5 6.5L87 23l-6.5 2.5L78 32l-2.5-6.5L69 23l6.5-2.5L78 14Z" fill="#F8ECD0" stroke="none" />
@@ -195,7 +195,7 @@ export function TampilanBeranda({
             </div>
           </div>
 
-          <div className="mt-5 rounded-[24px] clay-deep pattern-terang p-5 text-center">
+          <div className="mt-5 rounded-[24px] clay-deep pattern-terang grain p-5 text-center">
             <p className="text-mint text-[11px] font-bold tracking-[0.14em] uppercase">Menuju {berikutnya.nama}</p>
             <p className="font-display font-semibold text-paper text-4xl font-angka mt-1.5">{sisa}</p>
             <p className="text-sand text-xs font-bold mt-1">
@@ -239,11 +239,11 @@ export function TampilanBeranda({
             <button
               key={s.label}
               onClick={s.aksi}
-              className="clay clay-btn rounded-[26px] p-5 text-left group"
+              className="clay clay-btn rounded-[26px] p-5 text-left group hover:-rotate-1 hover:-translate-y-1"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="flex items-center justify-between">
-                <span className={`bubble w-11 h-11 flex items-center justify-center ${s.bg} group-hover:anim-goyang`}>{s.ikon}</span>
+                <span className={`bubble w-11 h-11 flex items-center justify-center ${s.bg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>{s.ikon}</span>
                 <IkonPanah className="w-4 h-4 text-inksoft/40 group-hover:text-pine group-hover:translate-x-1 transition-all" />
               </div>
               <p className="font-display font-semibold text-3xl text-ink mt-3.5">{s.angka}</p>
@@ -348,7 +348,7 @@ export function TampilanBeranda({
       {/* kutipan + pengumuman */}
       <Reveal className="col-span-12 xl:col-span-3" delay={180}>
         <div className="grid gap-5 h-full content-start">
-          <div className="clay-gold pattern-terang rounded-[30px] p-6 relative overflow-hidden">
+          <div className="clay-gold pattern-terang grain rounded-[30px] p-6 relative overflow-hidden">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink/70">Hadits hari ini</p>
             <p className="font-arabic text-[22px] leading-[1.9] text-ink mt-2.5" dir="rtl">
               {kutipanHariIni.arab}
@@ -438,7 +438,7 @@ export function TampilanBeranda({
             </button>
           </div>
 
-          <div className="clay-deep pattern-terang rounded-[32px] p-6 flex flex-col justify-between overflow-hidden relative">
+          <div className="clay-deep pattern-terang grain rounded-[32px] p-6 flex flex-col justify-between overflow-hidden relative">
             <svg className="absolute -right-6 -bottom-8 w-36 h-36 opacity-20 anim-melayang" viewBox="0 0 100 100" fill="none" stroke="#F8ECD0" strokeWidth="3">
               <rect x="30" y="30" width="40" height="40" rx="6" />
               <rect x="30" y="30" width="40" height="40" rx="6" transform="rotate(45 50 50)" />
@@ -482,7 +482,7 @@ export function TampilanJadwal({ jam }: { jam: Date }) {
                 key={h.hari}
                 onClick={() => setPilih(i)}
                 className={`clay-btn rounded-full px-5 py-2.5 text-sm font-bold transition-all ${
-                  i === pilih ? "clay-deep text-sand scale-[1.04]" : "clay text-inksoft hover:text-pine"
+                  i === pilih ? "clay-deep text-sand scale-[1.04]" : "clay text-inksoft hover:text-pine clay-press"
                 }`}
               >
                 {h.hari}
@@ -555,7 +555,7 @@ export function TampilanTugas({ tugas, toggleTugas }: { tugas: Tugas[]; toggleTu
   return (
     <div className="grid lg:grid-cols-3 gap-6 items-start">
       <Reveal className="lg:col-span-1">
-        <div className="clay rounded-[32px] p-6 lg:sticky lg:top-24">
+        <div className="clay grain rounded-[32px] p-6 lg:sticky lg:top-24">
           <JudulSeksi ikon={<IkonTugas className="w-5 h-5" />} judul="Papan Tugas" sub="pekan ini" />
           <div className="flex justify-center py-2">
             <Cincin persen={(tuntas / tugas.length) * 100} ukuran={150} stroke={14} warna="#e2a93b" latar="rgba(226,169,59,0.18)">
@@ -588,7 +588,7 @@ export function TampilanTugas({ tugas, toggleTugas }: { tugas: Tugas[]; toggleTu
               <button
                 key={k}
                 onClick={() => setFilter(k)}
-                className={`clay-btn rounded-full px-4 py-2 text-xs font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft"}`}
+                className={`clay-btn rounded-full px-4 py-2 text-xs font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft clay-press"}`}
               >
                 {label}
               </button>
@@ -630,7 +630,7 @@ export function TampilanNilai() {
   return (
     <div className="grid lg:grid-cols-3 gap-6 items-start">
       <Reveal>
-        <div className="clay-deep pattern-terang rounded-[32px] p-6 text-center lg:sticky lg:top-24 relative overflow-hidden">
+        <div className="clay-deep pattern-terang grain rounded-[32px] p-6 text-center lg:sticky lg:top-24 relative overflow-hidden">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-sand/85">Rata-rata rapot</p>
           <div className="flex justify-center mt-4">
             <Cincin persen={rata} ukuran={160} stroke={15} warna="#e2a93b" latar="rgba(253,251,243,0.16)">
@@ -719,7 +719,7 @@ export function TampilanHafalan() {
           </div>
         </Reveal>
         <Reveal delay={80}>
-          <div className="clay-gold pattern-terang rounded-[32px] p-6 flex items-center gap-4 relative overflow-hidden">
+          <div className="clay-gold pattern-terang grain rounded-[32px] p-6 flex items-center gap-4 relative overflow-hidden">
             <span className="bubble w-14 h-14 flex items-center justify-center bg-ink/85 text-gold shrink-0 anim-denyut">
               <IkonApi className="w-7 h-7" />
             </span>
@@ -742,7 +742,7 @@ export function TampilanHafalan() {
       </div>
 
       <Reveal>
-        <div className="clay rounded-[32px] p-6">
+        <div className="clay grain rounded-[32px] p-6">
           <JudulSeksi
             ikon={<IkonHafalan className="w-5 h-5" />}
             judul="Mutaba'ah Surah Juz 30 (Juz 'Amma)"
@@ -760,7 +760,7 @@ export function TampilanHafalan() {
                   <button
                     key={k}
                     onClick={() => setFilter(k)}
-                    className={`clay-btn rounded-full px-3.5 py-1.5 text-[11px] font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft"}`}
+                    className={`clay-btn rounded-full px-3.5 py-1.5 text-[11px] font-extrabold ${filter === k ? "clay-deep text-sand" : "clay text-inksoft clay-press"}`}
                   >
                     {l}
                   </button>

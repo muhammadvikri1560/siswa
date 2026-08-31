@@ -72,24 +72,26 @@ export default function App() {
       </div>
 
       {/* ---------- sidebar desktop ---------- */}
-      <aside className="hidden lg:flex fixed inset-y-4 left-4 w-[248px] z-40 clay rounded-[34px] p-5 flex-col">
-        <div className="flex items-center gap-3 px-1">
-          <Logo className="w-11 h-11 anim-melayang" />
+      <aside className="hidden lg:flex fixed inset-y-4 left-4 w-[248px] z-40 clay grain rounded-[34px] p-4.5 flex-col">
+        <div className="flex items-center gap-3 px-1.5 pt-1">
+          <span className="hover-gelitik cursor-pointer inline-flex">
+            <Logo className="w-11 h-11 anim-melayang" />
+          </span>
           <div>
             <p className="font-display font-semibold text-xl text-ink leading-none">MadrasahKu</p>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-fern mt-1">dashboard siswa</p>
           </div>
         </div>
 
-        <nav className="mt-7 grid gap-1.5">
+        <nav className="mt-6 clay-groove rounded-[26px] p-2 grid gap-1.5">
           {NAV.map((n) => {
               const aktifIni = tampilan === n.id;
               return (
                 <button
                   key={n.id}
                   onClick={() => setTampilan(n.id)}
-                  className={`clay-btn relative flex items-center gap-3 rounded-[20px] px-4 py-3 text-sm font-bold transition-all duration-300 ${
-                    aktifIni ? "clay-deep text-sand translate-x-1" : "text-inksoft hover:text-pine hover:bg-mint/70"
+                  className={`clay-btn relative flex items-center gap-3 rounded-[19px] px-3.5 py-2.5 text-sm font-bold transition-all duration-300 ${
+                    aktifIni ? "clay-deep text-sand" : "text-inksoft hover:text-pine clay-press"
                   }`}
                 >
                   <n.Ikon className="w-5 h-5" />
@@ -106,9 +108,9 @@ export default function App() {
         </nav>
 
         <div className="mt-auto grid gap-3">
-          <div className="clay-tint rounded-[24px] p-4">
+          <div className="clay-tint grain rounded-[24px] p-4">
             <div className="flex items-center gap-2.5">
-              <span className="bubble w-9 h-9 flex items-center justify-center bg-pine text-sand">
+              <span className="bubble w-9 h-9 flex items-center justify-center bg-pine text-sand anim-denyut">
                 <IkonMasjid className="w-4.5 h-4.5" />
               </span>
               <div>
@@ -120,10 +122,11 @@ export default function App() {
             </div>
           </div>
 
-          <div className="clay rounded-[24px] p-4">
+          <div className="clay-tile rounded-[24px] p-4">
             <div className="flex items-center gap-3">
-              <span className="bubble w-11 h-11 flex items-center justify-center bg-gold font-display font-semibold text-ink text-sm">
+              <span className="bubble w-11 h-11 flex items-center justify-center bg-gold font-display font-semibold text-ink text-sm relative">
                 AP
+                <i className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-fern anim-denyut" style={{ boxShadow: "0 0 0 2.5px #faf7ec" }} />
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-ink truncate">{siswa.nama.split(" ").slice(0, 2).join(" ")}</p>
@@ -145,9 +148,9 @@ export default function App() {
       {/* ---------- konten ---------- */}
       <div className="relative z-10 lg:pl-[288px]">
         <header className="sticky top-4 z-30 mx-4 lg:mx-6 mt-4">
-          <div className="clay rounded-[28px] px-5 md:px-6 py-3.5 flex items-center justify-between gap-4">
+          <div className="clay grain rounded-[28px] px-5 md:px-6 py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="lg:hidden">
+              <span className="lg:hidden hover-gelitik inline-flex cursor-pointer">
                 <Logo className="w-10 h-10" />
               </span>
               <div className="min-w-0">
@@ -156,7 +159,7 @@ export default function App() {
               </div>
             </div>
             <div className="flex items-center gap-2.5 md:gap-3.5">
-              <div className="hidden sm:flex flex-col items-end">
+              <div className="hidden sm:flex flex-col items-end clay-groove rounded-[18px] px-4 py-2">
                 <p className="font-display font-semibold text-lg text-pine font-angka leading-none">{waktu}</p>
                 <p className="text-[10px] font-extrabold text-inksoft mt-1">{formatHijriah(jam)}</p>
               </div>
@@ -217,7 +220,7 @@ export default function App() {
       </div>
 
       {/* ---------- nav bawah mobile ---------- */}
-      <nav className="lg:hidden fixed bottom-4 inset-x-4 z-40 clay rounded-[26px] px-2.5 py-2.5 flex items-center justify-between">
+      <nav className="lg:hidden fixed bottom-4 inset-x-4 z-40 clay grain rounded-[26px] px-2.5 py-2.5 flex items-center justify-between">
         {NAV.map((n) => {
           const aktifIni = tampilan === n.id;
           return (
@@ -226,7 +229,7 @@ export default function App() {
               onClick={() => setTampilan(n.id)}
               aria-label={n.label}
               className={`clay-btn relative flex flex-col items-center gap-1 rounded-[18px] px-3 py-2 transition-all ${
-                aktifIni ? "clay-deep text-sand" : "text-inksoft"
+                aktifIni ? "clay-deep text-sand" : "text-inksoft clay-press"
               }`}
             >
               <n.Ikon className="w-5 h-5" />

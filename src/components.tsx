@@ -67,7 +67,15 @@ export function Cincin({
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: ukuran, height: ukuran }}>
       <svg width={ukuran} height={ukuran} className="-rotate-90">
-        <circle cx={ukuran / 2} cy={ukuran / 2} r={r} fill="none" stroke={latar} strokeWidth={stroke} />
+        <circle
+          cx={ukuran / 2}
+          cy={ukuran / 2}
+          r={r}
+          fill="none"
+          stroke={latar}
+          strokeWidth={stroke}
+          style={{ filter: "drop-shadow(0 2px 2px rgba(255,255,255,0.8)) drop-shadow(0 -2px 3px rgba(29,58,46,0.12))" }}
+        />
         <circle
           cx={ukuran / 2}
           cy={ukuran / 2}
@@ -78,7 +86,10 @@ export function Cincin({
           strokeLinecap="round"
           strokeDasharray={keliling}
           strokeDashoffset={offset}
-          style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1)" }}
+          style={{
+            transition: "stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1)",
+            filter: `drop-shadow(0 5px 7px ${warna}66) drop-shadow(0 2px 2px rgba(255,255,255,0.55))`,
+          }}
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">{children}</div>
@@ -154,7 +165,7 @@ export function JudulSeksi({
     <div className="flex items-end justify-between gap-3 mb-4">
       <div className="flex items-center gap-3">
         {ikon && (
-          <span className="bubble w-10 h-10 flex items-center justify-center bg-mint text-pine shrink-0">
+          <span className="bubble hover-gelitik w-10 h-10 flex items-center justify-center bg-mint text-pine shrink-0">
             {ikon}
           </span>
         )}

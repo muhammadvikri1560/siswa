@@ -11,10 +11,10 @@
   --color-fern: #2f8c66;
   --color-moss: #7fb59a;
   --color-mint: #d9ead8;
-  --color-sage: #e9f0e0;
+  --color-sage: #e6eedd;
   --color-paper: #fdfbf3;
   --color-gold: #e2a93b;
-  --color-golddeep: #b9841d;
+  --color-golddeep: #a97a17;
   --color-sand: #f8ecd0;
   --color-coral: #e06a55;
   --color-blush: #f7ddd2;
@@ -34,125 +34,218 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- lapisan latar ---------- */
-.bg-islami {
-  background-color: var(--color-sage);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%231F6B4F' stroke-opacity='0.10' stroke-width='1.3'%3E%3Crect x='36' y='36' width='40' height='40'/%3E%3Crect x='36' y='36' width='40' height='40' transform='rotate(45 56 56)'/%3E%3Ccircle cx='56' cy='56' r='9'/%3E%3Cpath d='M56 0v22M56 90v22M0 56h22M90 56h22'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='112' cy='0' r='10'/%3E%3Ccircle cx='0' cy='112' r='10'/%3E%3Ccircle cx='112' cy='112' r='10'/%3E%3C/g%3E%3C/svg%3E");
-}
+/* =====================================================
+   CLAY SYSTEM — bayangan berlapis agar terasa "mengembang"
+   ===================================================== */
 
-.pattern-terang {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23FDFBF3' stroke-opacity='0.13' stroke-width='1.4'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M48 0v17M48 79v17M0 48h17M79 48h17'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* ---------- clay (tanah liat) ---------- */
+/* kartu clay utama (terang) */
 .clay {
-  background: var(--color-paper);
+  background: linear-gradient(150deg, #ffffff 0%, #fdfbf3 52%, #f2eee0 100%);
   box-shadow:
-    0 16px 30px -10px rgba(29, 58, 46, 0.22),
-    0 4px 10px -4px rgba(29, 58, 46, 0.12),
-    inset 0 -9px 14px rgba(29, 58, 46, 0.09),
-    inset 0 9px 14px rgba(255, 255, 255, 0.85);
+    0 26px 48px -20px rgba(30, 58, 46, 0.30),
+    0 10px 20px -12px rgba(30, 58, 46, 0.18),
+    inset 0 14px 22px rgba(255, 255, 255, 0.95),
+    inset 0 -14px 22px rgba(46, 87, 68, 0.13),
+    inset 16px 0 30px -18px rgba(255, 255, 255, 0.9),
+    inset -16px 0 30px -18px rgba(46, 87, 68, 0.10);
 }
 
-.clay-tint {
-  background: var(--color-mint);
+/* clay kecil untuk tombol / tile */
+.clay-tile {
+  background: linear-gradient(150deg, #ffffff 0%, #faf7ec 100%);
   box-shadow:
-    0 16px 30px -10px rgba(29, 58, 46, 0.20),
-    0 4px 10px -4px rgba(29, 58, 46, 0.10),
-    inset 0 -9px 14px rgba(31, 107, 79, 0.12),
-    inset 0 9px 14px rgba(255, 255, 255, 0.75);
+    0 10px 20px -8px rgba(30, 58, 46, 0.28),
+    0 4px 9px -5px rgba(30, 58, 46, 0.16),
+    inset 0 7px 11px rgba(255, 255, 255, 0.95),
+    inset 0 -7px 11px rgba(46, 87, 68, 0.14),
+    inset 8px 0 14px -8px rgba(255, 255, 255, 0.85),
+    inset -8px 0 14px -8px rgba(46, 87, 68, 0.10);
+}
+
+/* permukaan cekung (alur / input / track) */
+.clay-groove {
+  background: linear-gradient(150deg, #e4ecda 0%, #eaf0df 55%, #f0f4e6 100%);
+  box-shadow:
+    inset 0 7px 14px rgba(31, 107, 79, 0.17),
+    inset 0 -5px 10px rgba(255, 255, 255, 0.9),
+    inset 6px 0 12px -6px rgba(31, 107, 79, 0.10),
+    inset -6px 0 12px -6px rgba(255, 255, 255, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* efek ditekan jari */
+.clay-press:active {
+  box-shadow:
+    inset 0 9px 16px rgba(31, 107, 79, 0.26),
+    inset 0 -6px 12px rgba(255, 255, 255, 0.65),
+    0 2px 5px rgba(30, 58, 46, 0.10);
+  transform: translateY(1.5px) scale(0.975);
+}
+
+/* clay berwarna */
+.clay-tint {
+  background: linear-gradient(150deg, #e4f1e2 0%, #d9ead8 55%, #cde3cd 100%);
+  box-shadow:
+    0 20px 38px -16px rgba(30, 58, 46, 0.26),
+    0 8px 16px -10px rgba(30, 58, 46, 0.15),
+    inset 0 12px 20px rgba(255, 255, 255, 0.8),
+    inset 0 -12px 20px rgba(31, 107, 79, 0.15),
+    inset 14px 0 26px -16px rgba(255, 255, 255, 0.7),
+    inset -14px 0 26px -16px rgba(31, 107, 79, 0.12);
 }
 
 .clay-deep {
-  background: linear-gradient(150deg, #2a8160 0%, #1f6b4f 55%, #175540 100%);
+  background: linear-gradient(150deg, #33916c 0%, #1f6b4f 52%, #154d3a 100%);
   box-shadow:
-    0 20px 38px -12px rgba(23, 85, 64, 0.45),
-    0 6px 14px -6px rgba(23, 85, 64, 0.28),
-    inset 0 -12px 20px rgba(9, 40, 28, 0.35),
-    inset 0 12px 20px rgba(255, 255, 255, 0.16);
+    0 26px 48px -18px rgba(21, 77, 58, 0.50),
+    0 10px 20px -12px rgba(21, 77, 58, 0.32),
+    inset 0 14px 24px rgba(255, 255, 255, 0.18),
+    inset 0 -16px 26px rgba(7, 33, 23, 0.42),
+    inset 16px 0 30px -18px rgba(255, 255, 255, 0.14),
+    inset -16px 0 30px -18px rgba(7, 33, 23, 0.30);
 }
 
 .clay-gold {
-  background: linear-gradient(150deg, #f0c264 0%, #e2a93b 60%, #cf9127 100%);
+  background: linear-gradient(150deg, #f4ca74 0%, #e2a93b 55%, #c98c22 100%);
   box-shadow:
-    0 16px 30px -10px rgba(185, 132, 29, 0.40),
-    0 5px 12px -5px rgba(185, 132, 29, 0.25),
-    inset 0 -9px 16px rgba(140, 96, 12, 0.30),
-    inset 0 9px 16px rgba(255, 244, 214, 0.55);
+    0 22px 42px -16px rgba(169, 122, 23, 0.48),
+    0 9px 18px -10px rgba(169, 122, 23, 0.30),
+    inset 0 13px 22px rgba(255, 244, 214, 0.6),
+    inset 0 -14px 24px rgba(122, 84, 10, 0.35),
+    inset 15px 0 28px -17px rgba(255, 244, 214, 0.5),
+    inset -15px 0 28px -17px rgba(122, 84, 10, 0.25);
 }
 
 .clay-coral {
-  background: linear-gradient(150deg, #ef8a76 0%, #e06a55 60%, #c85542 100%);
+  background: linear-gradient(150deg, #f1917e 0%, #e06a55 55%, #c2503d 100%);
   box-shadow:
-    0 16px 30px -10px rgba(200, 85, 66, 0.40),
-    0 5px 12px -5px rgba(200, 85, 66, 0.25),
-    inset 0 -9px 16px rgba(146, 52, 38, 0.30),
-    inset 0 9px 16px rgba(255, 233, 226, 0.50);
+    0 22px 42px -16px rgba(194, 80, 61, 0.48),
+    0 9px 18px -10px rgba(194, 80, 61, 0.30),
+    inset 0 13px 22px rgba(255, 233, 226, 0.55),
+    inset 0 -14px 24px rgba(139, 48, 33, 0.35),
+    inset 15px 0 28px -17px rgba(255, 233, 226, 0.45),
+    inset -15px 0 28px -17px rgba(139, 48, 33, 0.25);
 }
 
-.clay-btn {
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease,
-    filter 0.16s ease;
-  will-change: transform;
-}
-.clay-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-}
-.clay-btn:active {
-  transform: translateY(1px) scale(0.97);
-  filter: brightness(0.97);
-}
-
-/* gelembung clay kecil */
+/* gelembung kecil */
 .bubble {
   border-radius: 9999px;
   box-shadow:
-    0 12px 22px -8px rgba(29, 58, 46, 0.35),
-    inset 0 -7px 10px rgba(29, 58, 46, 0.25),
-    inset 0 7px 10px rgba(255, 255, 255, 0.55);
+    0 12px 22px -8px rgba(29, 58, 46, 0.38),
+    0 4px 9px -4px rgba(29, 58, 46, 0.20),
+    inset 0 7px 10px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 12px rgba(29, 58, 46, 0.28);
 }
 
-/* ---------- gerakan ---------- */
+/* interaksi clay */
+.clay-btn {
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s ease,
+    filter 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+  will-change: transform;
+}
+.clay-btn:hover {
+  transform: translateY(-2.5px) scale(1.015);
+  filter: brightness(1.04);
+}
+.clay-btn:active {
+  transform: translateY(1.5px) scale(0.965);
+  filter: brightness(0.97);
+}
+
+/* =====================================================
+   TEKSTUR & LATAR
+   ===================================================== */
+
+/* butiran pasir di atas permukaan clay */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+}
+
+.bg-islami {
+  background-color: var(--color-sage);
+  background-image:
+    radial-gradient(1000px 560px at 10% -6%, rgba(226, 169, 59, 0.16), transparent 62%),
+    radial-gradient(1100px 640px at 104% 12%, rgba(47, 140, 102, 0.17), transparent 62%),
+    radial-gradient(900px 560px at 46% 112%, rgba(95, 168, 163, 0.16), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%231F6B4F' stroke-opacity='0.09' stroke-width='1.3'%3E%3Crect x='36' y='36' width='40' height='40'/%3E%3Crect x='36' y='36' width='40' height='40' transform='rotate(45 56 56)'/%3E%3Ccircle cx='56' cy='56' r='9'/%3E%3Cpath d='M56 0v22M56 90v22M0 56h22M90 56h22'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='112' cy='0' r='10'/%3E%3Ccircle cx='0' cy='112' r='10'/%3E%3Ccircle cx='112' cy='112' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed, fixed;
+}
+
+.pattern-terang {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23FDFBF3' stroke-opacity='0.12' stroke-width='1.4'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M48 0v17M48 79v17M0 48h17M79 48h17'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =====================================================
+   GERAKAN
+   ===================================================== */
+
 @keyframes melayang {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(2deg); }
+  50% { transform: translateY(-13px) rotate(2.5deg); }
 }
 @keyframes melayang-lambat {
   0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-  50% { transform: translateY(-22px) translateX(10px) scale(1.05); }
+  50% { transform: translateY(-20px) translateX(12px) scale(1.04); }
 }
 @keyframes berdenyut {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.06); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 0.82; }
 }
 @keyframes goyang {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes gelitik {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-7deg); }
+  70% { transform: rotate(6deg); }
 }
 @keyframes muncul {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  from { opacity: 0; transform: translateY(16px) scale(0.955); }
   to { opacity: 1; transform: none; }
 }
+@keyframes pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
 @keyframes bintang {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); }
+  0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(14deg); }
 }
 
 .anim-melayang { animation: melayang 6s ease-in-out infinite; }
 .anim-lambat { animation: melayang-lambat 11s ease-in-out infinite; }
 .anim-denyut { animation: berdenyut 2.6s ease-in-out infinite; }
 .anim-goyang { animation: goyang 3.4s ease-in-out infinite; }
-.anim-muncul { animation: muncul 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-muncul { animation: muncul 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.anim-pop { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .anim-bintang { animation: bintang 3s ease-in-out infinite; }
+.hover-gelitik:hover { animation: gelitik 0.55s ease-in-out; }
 
 /* reveal saat scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(28px) scale(0.98);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.masuk {
@@ -160,7 +253,6 @@ body {
   transform: none;
 }
 
-/* garis waktu */
 .timeline-line {
   background: linear-gradient(to bottom, var(--color-moss), transparent);
 }
@@ -174,7 +266,6 @@ body {
 }
 .gulir::-webkit-scrollbar-thumb:hover { background: rgba(31, 107, 79, 0.45); }
 
-/* angka countdown */
 .font-angka {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
