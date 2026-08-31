@@ -1,1 +1,186 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Times New Roman", serif;
+
+  --color-ink: #1d3a2e;
+  --color-inksoft: #4a6657;
+  --color-pine: #1f6b4f;
+  --color-fern: #2f8c66;
+  --color-moss: #7fb59a;
+  --color-mint: #d9ead8;
+  --color-sage: #e9f0e0;
+  --color-paper: #fdfbf3;
+  --color-gold: #e2a93b;
+  --color-golddeep: #b9841d;
+  --color-sand: #f8ecd0;
+  --color-coral: #e06a55;
+  --color-blush: #f7ddd2;
+  --color-teal: #5fa8a3;
+  --color-skysoft: #dbece7;
+}
+
+html {
+  font-family: var(--font-body);
+  background: var(--color-sage);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- lapisan latar ---------- */
+.bg-islami {
+  background-color: var(--color-sage);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%231F6B4F' stroke-opacity='0.10' stroke-width='1.3'%3E%3Crect x='36' y='36' width='40' height='40'/%3E%3Crect x='36' y='36' width='40' height='40' transform='rotate(45 56 56)'/%3E%3Ccircle cx='56' cy='56' r='9'/%3E%3Cpath d='M56 0v22M56 90v22M0 56h22M90 56h22'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='112' cy='0' r='10'/%3E%3Ccircle cx='0' cy='112' r='10'/%3E%3Ccircle cx='112' cy='112' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-terang {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23FDFBF3' stroke-opacity='0.13' stroke-width='1.4'%3E%3Crect x='31' y='31' width='34' height='34'/%3E%3Crect x='31' y='31' width='34' height='34' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Cpath d='M48 0v17M48 79v17M0 48h17M79 48h17'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- clay (tanah liat) ---------- */
+.clay {
+  background: var(--color-paper);
+  box-shadow:
+    0 16px 30px -10px rgba(29, 58, 46, 0.22),
+    0 4px 10px -4px rgba(29, 58, 46, 0.12),
+    inset 0 -9px 14px rgba(29, 58, 46, 0.09),
+    inset 0 9px 14px rgba(255, 255, 255, 0.85);
+}
+
+.clay-tint {
+  background: var(--color-mint);
+  box-shadow:
+    0 16px 30px -10px rgba(29, 58, 46, 0.20),
+    0 4px 10px -4px rgba(29, 58, 46, 0.10),
+    inset 0 -9px 14px rgba(31, 107, 79, 0.12),
+    inset 0 9px 14px rgba(255, 255, 255, 0.75);
+}
+
+.clay-deep {
+  background: linear-gradient(150deg, #2a8160 0%, #1f6b4f 55%, #175540 100%);
+  box-shadow:
+    0 20px 38px -12px rgba(23, 85, 64, 0.45),
+    0 6px 14px -6px rgba(23, 85, 64, 0.28),
+    inset 0 -12px 20px rgba(9, 40, 28, 0.35),
+    inset 0 12px 20px rgba(255, 255, 255, 0.16);
+}
+
+.clay-gold {
+  background: linear-gradient(150deg, #f0c264 0%, #e2a93b 60%, #cf9127 100%);
+  box-shadow:
+    0 16px 30px -10px rgba(185, 132, 29, 0.40),
+    0 5px 12px -5px rgba(185, 132, 29, 0.25),
+    inset 0 -9px 16px rgba(140, 96, 12, 0.30),
+    inset 0 9px 16px rgba(255, 244, 214, 0.55);
+}
+
+.clay-coral {
+  background: linear-gradient(150deg, #ef8a76 0%, #e06a55 60%, #c85542 100%);
+  box-shadow:
+    0 16px 30px -10px rgba(200, 85, 66, 0.40),
+    0 5px 12px -5px rgba(200, 85, 66, 0.25),
+    inset 0 -9px 16px rgba(146, 52, 38, 0.30),
+    inset 0 9px 16px rgba(255, 233, 226, 0.50);
+}
+
+.clay-btn {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+  will-change: transform;
+}
+.clay-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+.clay-btn:active {
+  transform: translateY(1px) scale(0.97);
+  filter: brightness(0.97);
+}
+
+/* gelembung clay kecil */
+.bubble {
+  border-radius: 9999px;
+  box-shadow:
+    0 12px 22px -8px rgba(29, 58, 46, 0.35),
+    inset 0 -7px 10px rgba(29, 58, 46, 0.25),
+    inset 0 7px 10px rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- gerakan ---------- */
+@keyframes melayang {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes melayang-lambat {
+  0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+  50% { transform: translateY(-22px) translateX(10px) scale(1.05); }
+}
+@keyframes berdenyut {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.85; }
+}
+@keyframes goyang {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bintang {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.anim-melayang { animation: melayang 6s ease-in-out infinite; }
+.anim-lambat { animation: melayang-lambat 11s ease-in-out infinite; }
+.anim-denyut { animation: berdenyut 2.6s ease-in-out infinite; }
+.anim-goyang { animation: goyang 3.4s ease-in-out infinite; }
+.anim-muncul { animation: muncul 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-bintang { animation: bintang 3s ease-in-out infinite; }
+
+/* reveal saat scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.masuk {
+  opacity: 1;
+  transform: none;
+}
+
+/* garis waktu */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--color-moss), transparent);
+}
+
+/* scrollbar */
+.gulir::-webkit-scrollbar { width: 8px; height: 8px; }
+.gulir::-webkit-scrollbar-track { background: transparent; }
+.gulir::-webkit-scrollbar-thumb {
+  background: rgba(31, 107, 79, 0.28);
+  border-radius: 999px;
+}
+.gulir::-webkit-scrollbar-thumb:hover { background: rgba(31, 107, 79, 0.45); }
+
+/* angka countdown */
+.font-angka {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
